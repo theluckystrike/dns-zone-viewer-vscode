@@ -1,0 +1,320 @@
+{
+  "name": "zovo-dns-zone-viewer",
+  "displayName": "DNS Zone & SPF/DMARC Viewer",
+  "description": "Inspect BIND *.zone, *.db, db.* and *.dns files in VS Code: SOA/NS/A/AAAA/CNAME/MX/TXT/SRV/CAA records, SPF/DKIM/DMARC decoder and static checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#14532D",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/dns-zone-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/dns-zone-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/dns-zone-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "dns",
+    "bind",
+    "zone",
+    "spf",
+    "dmarc",
+    "dkim",
+    "networking",
+    "devops"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-dns-zone.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-dns-zone.viewer",
+        "displayName": "DNS Zone & SPF/DMARC Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.zone"
+          },
+          {
+            "filenamePattern": "*.db"
+          },
+          {
+            "filenamePattern": "db.*"
+          },
+          {
+            "filenamePattern": "*.dns"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoDnsZone.openWith",
+        "title": "Open in DNS Zone & SPF/DMARC Viewer",
+        "category": "DNS Zone & SPF/DMARC Viewer",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "zovoDnsZone.openSample",
+        "title": "Open the Sample DNS Zone File",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.openWalkthrough",
+        "title": "Get Started",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.supportDeveloper",
+        "title": "Support the developer",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.auditEmailAuth",
+        "title": "Audit DNS zone and SPF/DMARC security (Pro, 1 free try)",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.diffZones",
+        "title": "Compare two BIND zone files (Pro, 1 free try)",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.exportRecordsCsv",
+        "title": "Export DNS record inventory (Pro, 1 free try)",
+        "category": "DNS Zone & SPF/DMARC Viewer"
+      },
+      {
+        "command": "zovoDnsZone.zovoPro.auditEmailAuth",
+        "title": "Zovo Pro: Audit DNS zone and SPF/DMARC security"
+      },
+      {
+        "command": "zovoDnsZone.zovoPro.diffZones",
+        "title": "Zovo Pro: Compare two BIND zone files"
+      },
+      {
+        "command": "zovoDnsZone.zovoPro.exportRecordsCsv",
+        "title": "Zovo Pro: Export DNS record inventory"
+      },
+      {
+        "command": "zovoDnsZone.zovoTitle.auditEmailAuth",
+        "title": "Zovo Pro: Audit DNS zone and SPF/DMARC security"
+      },
+      {
+        "command": "zovoDnsZone.zovoTitle.diffZones",
+        "title": "Zovo Pro: Compare two BIND zone files"
+      },
+      {
+        "command": "zovoDnsZone.zovoTitle.exportRecordsCsv",
+        "title": "Zovo Pro: Export DNS record inventory"
+      },
+      {
+        "command": "zovoDnsZone.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoDnsZone.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoDnsZone.zovoTitle.auditEmailAuth",
+          "when": "activeCustomEditorId == 'zovo-dns-zone.viewer' && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDnsZone.zovoTitle.diffZones",
+          "when": "activeCustomEditorId == 'zovo-dns-zone.viewer' && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDnsZone.zovoTitle.exportRecordsCsv",
+          "when": "activeCustomEditorId == 'zovo-dns-zone.viewer' && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoDnsZone.openWith",
+          "when": "resourceFilename =~ /^(db\\..+|.*\\.(zone|db|dns))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.auditEmailAuth",
+          "when": "resourceFilename =~ /^(db\\..+|.*\\.(zone|db|dns))$/i && !explorerResourceIsFolder && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.diffZones",
+          "when": "resourceFilename =~ /^(db\\..+|.*\\.(zone|db|dns))$/i && !explorerResourceIsFolder && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.exportRecordsCsv",
+          "when": "resourceFilename =~ /^(db\\..+|.*\\.(zone|db|dns))$/i && !explorerResourceIsFolder && config.zovoDnsZone.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoDnsZone.auditEmailAuth",
+          "when": "config.zovoDnsZone.showProTools"
+        },
+        {
+          "command": "zovoDnsZone.diffZones",
+          "when": "config.zovoDnsZone.showProTools"
+        },
+        {
+          "command": "zovoDnsZone.exportRecordsCsv",
+          "when": "config.zovoDnsZone.showProTools"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.auditEmailAuth",
+          "when": "false"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.diffZones",
+          "when": "false"
+        },
+        {
+          "command": "zovoDnsZone.zovoPro.exportRecordsCsv",
+          "when": "false"
+        },
+        {
+          "command": "zovoDnsZone.zovoTitle.auditEmailAuth",
+          "when": "false"
+        },
+        {
+          "command": "zovoDnsZone.zovoTitle.diffZones",
+          "when": "false"
+        },
+        {
+          "command": "zovoDnsZone.zovoTitle.exportRecordsCsv",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DNS Zone & SPF/DMARC Viewer",
+      "properties": {
+        "zovoDnsZone.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in DNS Zone & SPF/DMARC Viewer."
+        },
+        "zovoDnsZone.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "DNS resource records shown on one page."
+        },
+        "zovoDnsZone.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (DNS and SPF/DMARC security audit, BIND zone diff and DNS record CSV export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoDnsZone.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 DNS zone files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoDnsZone.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.dnsview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoDnsZone.start",
+        "title": "Get started with DNS Zone & SPF/DMARC Viewer",
+        "description": "Inspect BIND *.zone, *.db, db.* and *.dns files in VS Code: resource records, SPF/DKIM/DMARC decoder and static security checks, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a DNS zone file",
+            "description": "Click any *.zone, *.db, db.* or *.dns file in the Explorer, or run Open in DNS Zone & SPF/DMARC Viewer.\n[Open the sample DNS zone file](command:zovoDnsZone.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A BIND DNS zone file open in the viewer showing resource records, SPF/DKIM/DMARC posture and static findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoDnsZone.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

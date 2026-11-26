@@ -1,0 +1,28 @@
+$ORIGIN example.com.
+$TTL 3600
+
+@   IN  SOA ns1.example.com. hostmaster.example.com. (
+            2026112601 ; serial
+            7200       ; refresh
+            1800       ; retry
+            1209600    ; expire
+            300 )      ; minimum
+
+@   IN  NS  ns1.example.com.
+@   IN  CNAME alias-apex.cdn.example.net.
+@   IN  A   203.0.113.10
+@   IN  AAAA 2001:db8::10
+api 10  IN  A   203.0.113.20
+@   IN  MX  10 mail.example.com.
+_sip._tcp IN SRV 10 60 5060 sip.example.com.
+@   IN  CAA 0 issue "letsencrypt.org"
+
+; SPF with >10 lookups and permissive +all
+@   IN  TXT "v=spf1 include:_spf.a.example include:_spf.b.example include:_spf.c.example include:_spf.d.example include:_spf.e.example include:_spf.f.example include:_spf.g.example include:_spf.h.example include:_spf.i.example mx a +all"
+
+; Weak DMARC policy (monitoring only)
+_dmarc IN TXT "v=DMARC1; p=none; pct=100; rua=mailto:dmarc@example.com"
+
+; DKIM selector
+s1._domainkey IN TXT ( "v=DKIM1; k=rsa; "
+                       "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA" )

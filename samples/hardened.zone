@@ -1,0 +1,20 @@
+$ORIGIN secure.example.com.
+$TTL 3600
+
+@   IN  SOA ns1.secure.example.com. hostmaster.secure.example.com. (
+            2026112602
+            7200
+            1800
+            1209600
+            300 )
+
+@   IN  NS  ns1.secure.example.com.
+@   IN  NS  ns2.secure.example.com.
+@   IN  A   198.51.100.10
+@   IN  AAAA 2001:db8:1::10
+www IN  CNAME secure.example.com.
+@   IN  MX  10 mail.secure.example.com.
+@   IN  CAA 0 issue "letsencrypt.org"
+@   IN  TXT "v=spf1 include:_spf.google.com mx -all"
+_dmarc IN TXT "v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@secure.example.com"
+s2._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA"
